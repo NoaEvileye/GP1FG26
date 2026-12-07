@@ -14,33 +14,44 @@ public class s_LevelGeneration : MonoBehaviour
 
     [SerializeField] private List<GameObject> loadedPrefabs = new();
 
-    
-    
-    
+    [SerializeField] private int levelSpawnWindow;
+
+    [SerializeField] private int difficultyScale;
+
+    [SerializeField] private int difficultyRate;
+
+    private int difficultyLimit;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        generateLevel(-levelYDistance * 2);
+        generateLevel(-levelYDistance);
         generateLevel(0);
-        generateLevel(levelYDistance);
-        generateLevel(levelYDistance * 2);
+
     }
 
     public void generateLevel(int levelY)
     {
 
-            int prefabListLength = levelPrefabs.Length - 1;
+        if (levelSpawnWindow >= 1)
+        {
+            difficultyLimit = (levelPrefabs.Length) / levelSpawnWindow;
+        }
+        else
+        {
+            difficultyLimit = (levelPrefabs.Length-1);
+        }               
+            
+        int selectedPrefab = UnityEngine.Random.Range(difficultyScale, difficultyLimit + difficultyScale);
 
-            int selectedPrefab = UnityEngine.Random.Range(0, prefabListLength);
+        Vector3 newPrefabSpawnLocation = new Vector3(0, levelY + levelYDistance * 3, 0);
 
-            Debug.Log(selectedPrefab);
+        var newlySpawned = Instantiate(levelPrefabs[selectedPrefab], newPrefabSpawnLocation, new quaternion(0, 0, 0, 0));
 
-            Vector3 newPrefabSpawnLocation = new Vector3(0, levelY + levelYDistance, 0);
+        var addToList = newlySpawned;
 
-            var newlySpawned = Instantiate(levelPrefabs[selectedPrefab], newPrefabSpawnLocation, new quaternion(0, 0, 0, 0));
-
-            var addToList = newlySpawned;
-
-            loadedPrefabs.Add(addToList);
+        loadedPrefabs.Add(addToList);
 
     }
 
@@ -51,6 +62,16 @@ public class s_LevelGeneration : MonoBehaviour
         loadedPrefabs.Remove(prefabToDelete);
 
         Destroy(prefabToDelete);
+
+    }
+    
+    public void increaseDifficulty(int currentScore)
+    {
+        if (difficultyRate <= 0)
+            difficultyRate = 1000;
+        
+        if (currentScore - difficultyScale*difficultyRate >= difficultyRate)
+           difficultyScale += 1;
 
     }
 

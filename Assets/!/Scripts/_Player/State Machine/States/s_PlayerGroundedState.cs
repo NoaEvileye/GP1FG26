@@ -4,51 +4,50 @@ using UnityEngine.InputSystem;
 
 public class PlayerGroundedState : PlayerBaseState
 {
-    private InputAction left;
-    private InputAction right;
-
     public PlayerGroundedState(PlayerStateMachine currentContext, PlayerStateFactory stateFactory) :base(currentContext, stateFactory)
     {
         // Initialization logic.
-        left = Context.PlayerInput.Left;
-        right = Context.PlayerInput.Right;
     }
 
     public override void UpdateState()
     {
         CheckSwitchStates();
-        Context.BodyController.AutoBalance();
+
+        float moveInputX = Context.Input.GetHorizontal();
+        Context.Controller.Tilt(moveInputX);
+
+        if (!jumpInitiated && Context.Controller.GroundedDuration >= Context.Controller.GroundedMaxDuration)
+        {
+            Context.Controller.SetGravity(ControllerGravitySettings.SettingSection.Extending);
+            Context.Controller.Jump();
+
+            jumpInitiated = true;
+        }
     }
 
     public override void EnterState()
     {
-        Debug.Log($"The player entered <color=yellow>{nameof(PlayerGroundedState)}</color>");
+        if (Context.DebugEnterState)
+        {
+            Debug.Log($"The player entered <color=yellow>{nameof(PlayerGroundedState)}</color>");
+        }
 
-        left.Enable();
-        right.Enable();
-        
-        left.performed += OnLeftActionPerformed;
-        right.performed += OnRightActionPerformed;
+        jumpInitiated = false;
+        Context.Controller.SetGravity(ControllerGravitySettings.SettingSection.Bracing);
     }
 
     public override void ExitState()
     {
-        left.performed -= OnLeftActionPerformed;
-        right.performed -= OnRightActionPerformed;
+
     }
 
     public override void CheckSwitchStates()
     {
-
+        if (Context.Controller.GroundedDuration <= 0f)
+        {
+            SwitchState(Factory.Airborne);
+        }
     }
 
-    private void OnLeftActionPerformed(InputAction.CallbackContext c)
-    {
-        Context.BodyController.Tilt(-1);
-    }
-
-    private void OnRightActionPerformed(InputAction.CallbackContext c)
-    {
-        Context.BodyController.Tilt(1);
-    }
+    private bool jumpInitiated;
 }
