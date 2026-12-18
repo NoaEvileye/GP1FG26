@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-8109483025376430478
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.08.Ljud 8_{-8109483025376430478}
+  m_AudioClip: {fileID: 8300000, guid: d1a9b75cd8dcc7b479b2aeba810dc477, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-8075264827508945321
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.03.Ljud 3_{-8075264827508945321}
+  m_AudioClip: {fileID: 8300000, guid: 7adf20c073f8ca248890827265246ff8, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-7632397841949891503
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.05.Ljud 5_{-7632397841949891503}
+  m_AudioClip: {fileID: 8300000, guid: 14f559a5746c40f478dda9070b23ff52, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6802339014153510012
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.09.Ljud 9_{-6802339014153510012}
+  m_AudioClip: {fileID: 8300000, guid: f3d17f661251137429ab4027c2c1c44c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6257250749047820809
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.10.Ljud 10_{-6257250749047820809}
+  m_AudioClip: {fileID: 8300000, guid: ad981b5712de4da479144b3244f87c0e, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-744931805612458350
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.01.Ljud 1_{-744931805612458350}
+  m_AudioClip: {fileID: 8300000, guid: a5285e1200c0a1949b437805f59bdff3, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-231054745254041565
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.06.Ljud 6_{-231054745254041565}
+  m_AudioClip: {fileID: 8300000, guid: 1a0cbb84785f0c646945b1ffaf1807ac, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: jumpfromcloud
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -744931805612458350}
+  - {fileID: 7822295350873707698}
+  - {fileID: -8075264827508945321}
+  - {fileID: -7632397841949891503}
+  - {fileID: 8385702557567597335}
+  - {fileID: -231054745254041565}
+  - {fileID: -8109483025376430478}
+  - {fileID: -6802339014153510012}
+  - {fileID: -6257250749047820809}
+  m_AvoidRepeatingLast: 4
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &7822295350873707698
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.02.Ljud 2_{7822295350873707698}
+  m_AudioClip: {fileID: 8300000, guid: 525b9dda2d476b1469cd44deb3d08ea2, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &8385702557567597335
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.07.Ljud 7_{8385702557567597335}
+  m_AudioClip: {fileID: 8300000, guid: 014256032fa67704b88fc3c260e68c17, type: 3}
+  m_Volume: 0
+  m_Enabled: 1

@@ -12,15 +12,41 @@ public class PlayerAirborneState : PlayerBaseState
         CheckSwitchStates();
 
         float moveInputX = Context.Input.GetHorizontal();
-        Context.Controller.MoveHorizontal(moveInputX);
+        /*if(moveInputX > 0)
+        {
+            if (!Context.RightSound.isPlaying)
+            {
+                Context.RightSound.Play();
+            }
+        }
+        else if(moveInputX < 0)
+        {
+            if (!Context.LeftSound.isPlaying)
+            {
+                Context.LeftSound.Play();
+            }
+        }*/
+
+
+
+        Context.Animator.SetAxis(moveInputX);
 
         float linearVelocityY = Context.Controller.RootRigidbody.linearVelocityY;
 
+
         if (Context.Controller is PlayerPhysicsController)
         {
+            if (linearVelocityY <= 0)
+            {
+                float moveT = Mathf.InverseLerp(0, -40, linearVelocityY);
+                moveInputX = moveInputX * Mathf.Lerp(1f, .0f, moveT);
+            }
+
             float t = Mathf.InverseLerp(-3, 5, linearVelocityY);
             Context.Controller.Tilt(Mathf.Lerp(-moveInputX * (4f/5f), moveInputX * (3f/5f), t));
         }
+
+        Context.Controller.MoveHorizontal(moveInputX);
 
         if (!apexReached && linearVelocityY < 0)
         {
@@ -40,6 +66,8 @@ public class PlayerAirborneState : PlayerBaseState
 
         Context.Controller.SetGravity(ControllerGravitySettings.SettingSection.Ascending);
         Context.Controller.Relax();
+
+        Context.Animator.SetDoBrace(false);
     }
 
     public override void ExitState()
@@ -49,7 +77,12 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void CheckSwitchStates()
     {
-        if (Context.Controller.GroundedDuration > 0.0125)
+        if (Context.IsPlayerDead)
+        {
+            SwitchState(Factory.Dead);
+        }
+
+        if (Context.Controller.GroundedDuration > 0.0125 && Context.Controller.RootRigidbody.linearVelocityY <= 0)
         {
             SwitchState(Factory.Grounded);
         }

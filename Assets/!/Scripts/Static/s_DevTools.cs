@@ -2,23 +2,67 @@ using UnityEngine;
 
 namespace DevTools
 {
+    public static class InfiteLifeSaver
+    {
+        public static void Toggle()
+        {
+            Game.Player.Shield.infiniteLifeSaver = !Game.Player.Shield.infiniteLifeSaver;
+        }
+
+        private static bool callbacksRegistred = false;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Initialize()
+        {
+            if (callbacksRegistred)
+            {
+                return;
+            }
+
+            Game.Input.DevTools.ToggleInfiniteLifesaver.performed += (_) => Toggle();
+            callbacksRegistred = true;
+        }
+    }
     public static class GameSpeed
     {
-        public const float ZERO = 0.5f;
-        public const float SUPER_SLOW = 0.5f;
-        public const float SLOW = 0.75f;
-        public const float DEFAULT = 1f;
-        public const float FAST = 1.5f;
-        public const float SUPER_FAST = 2f;
+        private const float ZERO = 0f;
+        private const float SUPER_SLOW = 0.5f;
+        private const float SLOW = 0.75f;
+        private const float DEFAULT = 1f;
+        private const float FAST = 1.5f;
+        private const float SUPER_FAST = 2f;
 
         public static GameSpeedSetting Value { get => TimeScaleToSetting(); }
+
         public static new string ToString()
         {
             return Value.ToString();
         }
-        public static void Set(GameSpeedSetting speed = GameSpeedSetting.Default)
+
+        private static readonly float[] gameSpeeds = {  SUPER_SLOW, SLOW, DEFAULT, FAST, SUPER_FAST,};
+        private static int gameSpeedIndex = 2;
+        private static bool callbacksRegistred = false;
+
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Initialize()
         {
-            Time.timeScale = SettingToTimeScale(speed);
+            if (callbacksRegistred)
+            {
+                return;
+            }
+
+            var devToolInputs = Game.Input.DevTools;
+
+            devToolInputs.SpeedUp.performed += (_) => IncrementGameSpeed(+1);
+            devToolInputs.SpeedDown.performed += (_) => IncrementGameSpeed(-1);
+
+            callbacksRegistred = true;
+        }
+
+        private static void IncrementGameSpeed(int indexChange)
+        {
+            Time.timeScale = gameSpeeds[gameSpeedIndex = Mathf.Clamp(gameSpeedIndex + indexChange, 0, gameSpeeds.Length - 1)];
         }
 
         private static GameSpeedSetting TimeScaleToSetting()
@@ -84,4 +128,5 @@ namespace DevTools
             return Value.ToString();
         }
     }
+
 }

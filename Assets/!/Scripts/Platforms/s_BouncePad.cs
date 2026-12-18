@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-public class BouncePad : MonoBehaviour
+public class s_BouncePad : MonoBehaviour
 {
     public float bounceForce = 18f;
 
@@ -17,7 +17,7 @@ public class BouncePad : MonoBehaviour
 
         if (player == null) return;
 
-        // when the player is above the bounce pad, bounce him up
+        
         float playerBottom = collision.collider.bounds.min.y;
         float platformTop = myCollider.bounds.max.y;
 
@@ -29,10 +29,9 @@ public class BouncePad : MonoBehaviour
 
     IEnumerator Bounce(PlayerPhysicsController player)
     {
-        // wait for a physics frame, so our bounce happens AFTER the normal one
-        yield return new WaitForFixedUpdate();
+        
+        yield return new WaitForSeconds(0.15f);
 
-        // if we only bounced one, the spring would pull it back and the jump "would be lost".
         Rigidbody2D tail = player.RootRigidbody;
         Rigidbody2D body = player.HeadRigidbody;
 

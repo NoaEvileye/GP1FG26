@@ -25,7 +25,7 @@ public class s_ToungeVerlet : MonoBehaviour
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.positionCount = _numOfRopeSegments;
 
-        ropeStartPoint = GetMouseWorldPosition();
+        ropeStartPoint = transform.position;
 
         for (int i = 0; i < _numOfRopeSegments; i++)
         {
@@ -80,7 +80,7 @@ public class s_ToungeVerlet : MonoBehaviour
     private void ApplyConstraints()
     {
         RopeSegment firstSegment = _ropeSegments[0];
-        firstSegment.currentPosition = GetMouseWorldPosition();
+        firstSegment.currentPosition = transform.position;
         _ropeSegments[0] = firstSegment;
 
         for (int i = 0; i < _numOfRopeSegments -1; i++)
@@ -109,16 +109,6 @@ public class s_ToungeVerlet : MonoBehaviour
 
         }
     }
-
-    private Vector2 GetMouseWorldPosition()
-    {
-        Vector3 mousePosition = Mouse.current.position.ReadValue();
-
-        mousePosition.z = -Camera.main.transform.position.z;
-
-        return Camera.main.ScreenToWorldPoint(mousePosition);
-    }
-
 
     public struct RopeSegment
     {

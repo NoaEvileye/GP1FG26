@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-5195738277444688286
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.13.Ljud 13_{-5195738277444688286}
+  m_AudioClip: {fileID: 8300000, guid: c2cdfca7856c28e4bb153eb3c4c40c5e, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3951563868009382041
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.18.Ljud 18_{-3951563868009382041}
+  m_AudioClip: {fileID: 8300000, guid: b54b90ea4b07f9d4196b8925e98db4ee, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3180178090691955720
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.15.Ljud 15_{-3180178090691955720}
+  m_AudioClip: {fileID: 8300000, guid: 716c9d16a5ef6bf47bc4a5a01dd64946, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3112353504462523213
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.16.Ljud 16_{-3112353504462523213}
+  m_AudioClip: {fileID: 8300000, guid: 0f289b61d715f5640a3c41257d66cd8b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3084023800008237531
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.17.Ljud 17_{-3084023800008237531}
+  m_AudioClip: {fileID: 8300000, guid: 144b87d1cc76208488aa290efe739e38, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-2070752008758336344
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.11.Ljud 11_{-2070752008758336344}
+  m_AudioClip: {fileID: 8300000, guid: e1d8e613f3059b04d8b641b02f45743e, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &1167725221353866796
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.12.Ljud 12_{1167725221353866796}
+  m_AudioClip: {fileID: 8300000, guid: d90d181da6bbec148b89ea4ed07edeb7, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5931204467354644588
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: cloud.14.Ljud 14_{5931204467354644588}
+  m_AudioClip: {fileID: 8300000, guid: 46cb7f8b4ac0ef14682a53ebf5a794a5, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: passthroughcloud
+  m_Volume: 0
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -2070752008758336344}
+  - {fileID: 1167725221353866796}
+  - {fileID: -5195738277444688286}
+  - {fileID: 5931204467354644588}
+  - {fileID: -3180178090691955720}
+  - {fileID: -3112353504462523213}
+  - {fileID: -3084023800008237531}
+  - {fileID: -3951563868009382041}
+  m_AvoidRepeatingLast: 3
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

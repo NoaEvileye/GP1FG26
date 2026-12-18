@@ -1,31 +1,36 @@
 using UnityEngine;
-public class BalloonPowerUp : MonoBehaviour
+public class s_PowerUp : MonoBehaviour
 {
     public float flySpeed = 15f;
-
     public float flyTime = 3f;
-
-    // where the balloon should be positioned relative to the player
     public Vector3 offset = new Vector3(0f, 1.5f, 0f);
-
-    
     private Rigidbody2D playerRb;
-
     private float timer;
-
     private bool isFlying = false;
+    private float currentSpeed;
+    public float slowDownSpeed = 5f;
+    private static bool playerHasPowerUp = false;
+    public ParticleSystem pickupFX;
 
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!isFlying && other.CompareTag("Player"))
+        if (!isFlying && !playerHasPowerUp && other.CompareTag("Player"))
         {
             isFlying = true;
+            playerHasPowerUp = true;
+            if (pickupFX != null) pickupFX.Play();
+            AudioSource pickupSound = GetComponent<AudioSource>();
+            if (pickupSound != null) pickupSound.Play();
             timer = flyTime;
 
             playerRb = other.attachedRigidbody;
+            currentSpeed = Mathf.Max(playerRb.linearVelocity.y, flySpeed);
 
-            
+            var statHandler = GameObject.FindWithTag("LevelGenerator");
+
+            statHandler.GetComponent<s_scoreHandler>().addScoreItem(50);
+
             GetComponent<Collider2D>().enabled = false;
 
             
@@ -37,15 +42,21 @@ public class BalloonPowerUp : MonoBehaviour
     void FixedUpdate()
     {
 
-        if (!isFlying) return;
+    if (!isFlying) return;
 
-        playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, flySpeed);
+    currentSpeed = Mathf.MoveTowards(currentSpeed, flySpeed, slowDownSpeed * Time.fixedDeltaTime);
 
-        timer -= Time.fixedDeltaTime;
+    playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, currentSpeed);
 
-        if (timer <= 0f)
-        {
-            Destroy(gameObject);
-        }
+    timer -= Time.fixedDeltaTime;
+
+    if (timer <= 0f)
+    {
+        Destroy(gameObject);
     }
+    }
+    void OnDestroy()
+{
+    if (isFlying) playerHasPowerUp = false;
+}
 }

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7811007590605689108
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6342143018898179750}
+  - component: {fileID: 7110745383258241584}
+  m_Layer: 0
+  m_Name: singleton _ game input
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6342143018898179750
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7811007590605689108}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7110745383258241584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7811007590605689108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 802fd8f6212953b46967dcb994409c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameInput
+  singleton:
+    dontDestroyOnLoad: 1
+  pause: {fileID: -2661956251843021756, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  leftOption: {fileID: 3902174197939258041, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  rightOption: {fileID: -8941111199013164921, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  devToolInputs:
+    enabled: 1
+    toggleShowKeybinds: {fileID: -7749388300257562867, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    speedDown: {fileID: -4680818810286671057, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    speedUp: {fileID: 1089595353752535333, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    choosePhysicsController: {fileID: -470781357177442033, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    chooseDoodleController: {fileID: -3397702446922659343, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    resetLevel: {fileID: 592276301615378793, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    quitToMain: {fileID: 9155143227404805991, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    toggleInfiniteLifesaver: {fileID: -239585417039922226, guid: 052faaac586de48259a63d0c4782560b, type: 3}

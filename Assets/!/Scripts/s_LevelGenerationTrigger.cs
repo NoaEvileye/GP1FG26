@@ -10,8 +10,6 @@ public class s_LevelGenerationTrigger : MonoBehaviour
     private void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
 
-        Debug.Log("Triggered");
-
         levelGenerator = GameObject.FindWithTag("LevelGenerator");
 
         int intYPosition = (int)transform.position.y;

@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-4721371670356360710
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.03.Ljud 3_{-4721371670356360710}
+  m_AudioClip: {fileID: 8300000, guid: 3bc688273fe306542a8d29dc7d37d68a, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3950893853329826173
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.01.Ljud 1_{-3950893853329826173}
+  m_AudioClip: {fileID: 8300000, guid: 911f835fbd415b34bba1c9d73a1d10d7, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-1550795211766178548
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.04.Ljud 4_{-1550795211766178548}
+  m_AudioClip: {fileID: 8300000, guid: e507aaa64e4a12d478e9558f49f92d03, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &594876197146131007
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.02.Ljud 2_{594876197146131007}
+  m_AudioClip: {fileID: 8300000, guid: 8b386872bc958454a80d4c990a8cf322, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3848927357769371610
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.05.Ljud 5_{3848927357769371610}
+  m_AudioClip: {fileID: 8300000, guid: 72c4fbb43e59ce046995e8c87cec486c, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &4164433041509663729
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncytarp.06.Ljud 6_{4164433041509663729}
+  m_AudioClip: {fileID: 8300000, guid: 4f406028d58274046b0cf694ae722d3d, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: bouncyjump
+  m_Volume: 0
+  m_Pitch: 300
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -3950893853329826173}
+  - {fileID: 594876197146131007}
+  - {fileID: -4721371670356360710}
+  - {fileID: -1550795211766178548}
+  - {fileID: 3848927357769371610}
+  - {fileID: 4164433041509663729}
+  m_AvoidRepeatingLast: 2
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

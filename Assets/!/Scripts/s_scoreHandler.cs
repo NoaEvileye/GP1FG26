@@ -1,24 +1,41 @@
+using System;
 using System.Collections;
+using System.Threading;
+using TMPro;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class s_scoreHandler : MonoBehaviour
 {
-    [SerializeField] private GameObject playerObj;
+    private GameObject playerObj;
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private int monsterSpawnScore = 5000;
+    [SerializeField] private GameObject monsterPrefab;
+    [SerializeField] private TextMeshProUGUI scorePopup;
+    [SerializeField] private Canvas canvas;
     
-    public int score;
+    public static int score;
     private int additionalScorePlattform;
     private int additionalScoreItem;
     private int maxPlayerY;
 
-    private int comboBonus = 1;
+    private int comboBonus = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (SceneManager.GetActiveScene().buildIndex == 2)
+        {
+            score = 0;
 
-        StartCoroutine(updateYScore());
+            playerObj = GameObject.FindWithTag("Player");
+            StartCoroutine(updateYScore());
+        }
 
+        scoreText.text = score.ToString();
     }
 
     public void comboTracker(bool increaseCombo)
@@ -31,15 +48,16 @@ public class s_scoreHandler : MonoBehaviour
         else
         {
 
-            comboBonus = 1;
+            comboBonus = 0;
         }
+
 
     }
 
     public void addScorePlattform(int addedScore)
     {
         additionalScorePlattform += addedScore * comboBonus;
-
+        scorePopupSpawn(addedScore * comboBonus);
         scoreCalculator();
     }
 
@@ -47,7 +65,9 @@ public class s_scoreHandler : MonoBehaviour
 
     public void addScoreItem(int addedScore)
     {
+
         additionalScoreItem += addedScore;
+        scorePopupSpawn(addedScore);
         scoreCalculator();
     }
 
@@ -69,7 +89,6 @@ public class s_scoreHandler : MonoBehaviour
             }
 
 
-            Debug.Log(maxPlayerY);
 
             scoreCalculator();
 
@@ -82,7 +101,34 @@ public class s_scoreHandler : MonoBehaviour
     public void scoreCalculator()
     {
         score = (maxPlayerY*5) + additionalScorePlattform + additionalScoreItem;
-        gameObject.GetComponent<s_LevelGeneration>().increaseDifficulty(score);
+
+        var levelGenerator = gameObject.GetComponent<s_LevelGeneration>();
+        if (levelGenerator != null)
+        {
+            levelGenerator.increaseDifficulty(score);
+        }
+        
+        if (scoreText  != null)
+            scoreText.text = score.ToString();
+
+        if(score > monsterSpawnScore && monsterPrefab != null)
+        {
+
+            Instantiate(monsterPrefab, new Vector3(0, 0, 0), new quaternion(0, 0, 0, 0));
+
+            monsterSpawnScore = monsterSpawnScore * 2;
+
+        }
+    }
+
+    public void scorePopupSpawn(int scoreToPop)
+    {
+
+
+        var thePopUp = Instantiate(scorePopup, new Vector3(0, -8, 0), new quaternion(0, 0, 0, 0));
+        Debug.Log(thePopUp);
+        thePopUp.text = new string("+") + scoreToPop.ToString();
+        thePopUp.transform.SetParent(canvas.transform);
     }
 
 

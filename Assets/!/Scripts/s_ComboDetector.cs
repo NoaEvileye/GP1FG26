@@ -5,21 +5,26 @@ public class s_ComboDetector : MonoBehaviour
 {
     [SerializeField] private int scoreGain;
 
-    [SerializeField] private GameObject playerObj;
+    private GameObject playerObj;
 
     private bool jumpedOn = false;
-    
+
+    private void Start()
+    {
+        playerObj = GameObject.FindWithTag("Player");
+    }
+
+
     private void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
-        if (collision == playerObj)
+
+
+        if (collision.gameObject == playerObj)
         {
-            
-            
-            var playerController = collision.GetComponent<Player>().Controller;
+
+            var playerController = Game.Player.Controller;
 
             bool didLand = PlayerControllerUtils.IsPlatformCleared(playerController, gameObject.GetComponent<Collider2D>());
-
-            Debug.Log(didLand);
 
             var statHandler = GameObject.FindWithTag("LevelGenerator");
 

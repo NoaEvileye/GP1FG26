@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-4999347823881403678
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: land.03.Ljud 3_{-4999347823881403678}
+  m_AudioClip: {fileID: 8300000, guid: a25b595f35994eb478b8e1dec939fd3e, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3413539240340738125
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: land.02.Ljud 2_{-3413539240340738125}
+  m_AudioClip: {fileID: 8300000, guid: 3b7e75b1a9aa9da4498236cdbd434466, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-578057331577541498
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: land.01.Ljud 1_{-578057331577541498}
+  m_AudioClip: {fileID: 8300000, guid: c205f130a3803e04b9f10e510fd4389f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &2537089255693087063
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: land.04.Ljud 4_{2537089255693087063}
+  m_AudioClip: {fileID: 8300000, guid: 2ff51cdbd8b9ce14d80a1a49366a5775, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LandContainer
+  m_Volume: 0
+  m_Pitch: 250
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: 0, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -578057331577541498}
+  - {fileID: -3413539240340738125}
+  - {fileID: -4999347823881403678}
+  - {fileID: 2537089255693087063}
+  m_AvoidRepeatingLast: 1
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 0
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0

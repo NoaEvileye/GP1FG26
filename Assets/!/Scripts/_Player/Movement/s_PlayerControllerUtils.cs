@@ -17,7 +17,7 @@ public static class PlayerControllerUtils
 
     public static bool IsPlatformCleared(IPlayerController controller, Collider2D platformCollider)
     {
-        const float tolerance = 0.0125f;
+        const float tolerance = -0.0125f;
 
         float groundTop = platformCollider.bounds.max.y;
         float playerBottom = controller.RootCollider.bounds.min.y;

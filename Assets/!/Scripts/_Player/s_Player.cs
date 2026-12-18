@@ -5,6 +5,7 @@ using UnityEngine.Animations;
 /// This script bundles all different player components.
 /// </summary>
 [RequireComponent(typeof(PlayerInput))]
+[RequireComponent(typeof(PlayerHealth))]
 public class Player : MonoBehaviour
 {
     [Header("Settings")]
@@ -13,12 +14,22 @@ public class Player : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerDoodleController doodleController;
     [SerializeField] private PlayerPhysicsController physicsController;
+    [Space()]
+    [SerializeField] private PlayerAnimator doodleAnimator;
+    [SerializeField] private PlayerAnimator physicsAnimator;
     [SerializeField] private PositionConstraint cameraTarget;
 
     public PlayerInput Input { get => input; }
+    public PlayerHealth Health { get => health; }
+    public bool IsDead { get => health.Current <= 0; }
+    public s_lifeSaver Shield { get; set; }
+    public PlayerLookDirection LookDirection { get => Animator.Axis > 0 ? PlayerLookDirection.right  : PlayerLookDirection.left; }
+
     public static ControllerType CurrentControllerType { get; set; }
-    public IPlayerController Controller {
-        get {
+    public IPlayerController Controller 
+    {
+        get 
+        {
             return controllerType switch
             {
                 ControllerType.Doodle => doodleController,
@@ -27,14 +38,39 @@ public class Player : MonoBehaviour
             };
         }
     }
+    public PlayerAnimator Animator
+    {
+        get
+        {
+            return controllerType switch
+            {
+                ControllerType.Doodle => doodleAnimator,
+                ControllerType.Physics => physicsAnimator,
+                _ => null,
+            };
+        }
+    }
+
+    public void Kill()
+    {
+        if (Shield != null)
+        {
+            Shield.saveLife();
+            return;
+        }
+
+        health.TakeDamage(health.Max);
+    }
 
     private PlayerInput input;
+    private PlayerHealth health;
 
     private void Awake()
     {
         input = GetComponent<PlayerInput>();
+        health = GetComponent<PlayerHealth>();
 
-        CurrentControllerType = controllerType;
+        DevTools.PlayerController.Set(controllerType);
         AssignController(CurrentControllerType);
     }
 
@@ -93,4 +129,11 @@ public class Player : MonoBehaviour
         Physics,
         Doodle,
     }
+}
+
+public enum PlayerLookDirection
+{
+    left,
+    right,
+
 }

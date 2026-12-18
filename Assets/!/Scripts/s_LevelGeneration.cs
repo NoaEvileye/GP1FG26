@@ -15,12 +15,9 @@ public class s_LevelGeneration : MonoBehaviour
     [SerializeField] private List<GameObject> loadedPrefabs = new();
 
     [SerializeField] private int levelSpawnWindow;
-
-    [SerializeField] private int difficultyScale;
-
     [SerializeField] private int difficultyRate;
-
-    private int difficultyLimit;
+    [SerializeField] private int difficultyFloor;
+    [SerializeField] private int difficultyCeiling;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,21 +26,24 @@ public class s_LevelGeneration : MonoBehaviour
         generateLevel(-levelYDistance);
         generateLevel(0);
 
+        if (levelSpawnWindow >= 1)
+        {
+            difficultyCeiling = levelSpawnWindow;
+        }
+        else
+        {
+            difficultyCeiling = (levelPrefabs.Length - 1);
+        }
+
+
     }
 
     public void generateLevel(int levelY)
     {
 
-        if (levelSpawnWindow >= 1)
-        {
-            difficultyLimit = (levelPrefabs.Length) / levelSpawnWindow;
-        }
-        else
-        {
-            difficultyLimit = (levelPrefabs.Length-1);
-        }               
             
-        int selectedPrefab = UnityEngine.Random.Range(difficultyScale, difficultyLimit + difficultyScale);
+            
+        int selectedPrefab = UnityEngine.Random.Range(difficultyFloor, difficultyCeiling);
 
         Vector3 newPrefabSpawnLocation = new Vector3(0, levelY + levelYDistance * 3, 0);
 
@@ -70,8 +70,17 @@ public class s_LevelGeneration : MonoBehaviour
         if (difficultyRate <= 0)
             difficultyRate = 1000;
         
-        if (currentScore - difficultyScale*difficultyRate >= difficultyRate)
-           difficultyScale += 1;
+        if (currentScore - difficultyFloor*difficultyRate >= difficultyRate && difficultyCeiling < levelPrefabs.Length)
+        {
+            difficultyCeiling += 1;
+            difficultyRate = difficultyRate * ((difficultyFloor + difficultyCeiling) / levelSpawnWindow);
+
+        }
+        else if (currentScore - difficultyFloor * difficultyRate >= difficultyRate && difficultyFloor < levelPrefabs.Length - levelSpawnWindow)
+        {
+            difficultyFloor += 1;
+        }
+
 
     }
 

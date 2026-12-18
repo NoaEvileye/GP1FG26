@@ -11,6 +11,7 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
     [Range(1, 45)]
     [SerializeField] private int tiltAngle = 20;
     [SerializeField] private float tiltSpeed = 180f;
+    [SerializeField] private float maxVelocity = 45f;
 
     [Space()]
     [SerializeField] private AdvancedSettings advancedSettings;
@@ -32,15 +33,9 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
 
     public float GroundedDuration { get => groundedDuration; }
     public float GroundedMaxDuration { get => touchGroundDuration; }
-    public float GravityMultiplier
-    {
-        set
-        {
-            tailRigidbody.gravityScale *= value;
-            upperBodyRigidbody.gravityScale *= value;
-        }
-    }
     public ControllerGravitySettings GravitySettings { get => advancedSettings.gravitySettings; }
+
+    public SpringLengthData SpringLength { get => new(advancedSettings.relaxedLength, advancedSettings.stiffFrequency); }
 
     #endregion
 
@@ -56,12 +51,18 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
         float x = advancedSettings.stiffLength * Mathf.Sin(angleRadians);
         float y = advancedSettings.stiffLength;
 
+        //springJoint.distance = new Vector2(x, y).magnitude;
         springJoint.distance = advancedSettings.stiffLength;
     }
 
     public void Relax()
     {
-        springJoint.frequency = advancedSettings.relaxedFrequency;
+        float minFrequency = advancedSettings.relaxedMinFrequency;
+        float maxFrequency = advancedSettings.relaxedMaxFrequency;
+
+        float t = Mathf.InverseLerp(0, -40, upperBodyRigidbody.linearVelocityY);
+
+        springJoint.frequency = Mathf.Lerp(minFrequency, maxFrequency, t*t);
         springJoint.distance = advancedSettings.relaxedLength;
     }
 
@@ -102,7 +103,11 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
     private void FixedUpdate()
     {
         MoveHeadTowardsAngle(currentTargetAngle);
-        RootRigidbody.linearVelocity = new (Mathf.Lerp(currentHorizontalComposant, RootRigidbody.linearVelocityX, .125f), RootRigidbody.linearVelocityY);
+        RootRigidbody.linearVelocity = new 
+        (
+            Mathf.Lerp(currentHorizontalComposant, RootRigidbody.linearVelocityX, .125f), 
+            Mathf.Clamp(RootRigidbody.linearVelocityY, -maxVelocity, maxVelocity)
+        );
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -200,7 +205,8 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
         public float upperBodyMass = 1.5f;
 
         [Header("Spring Mechanics")]
-        public float relaxedFrequency = 3f;
+        public float relaxedMinFrequency = 3f;
+        public float relaxedMaxFrequency = 6f;
         public float stiffFrequency = 20f;
         public float relaxedLength = 2f;
         public float stiffLength = 3f;
@@ -211,5 +217,19 @@ public class PlayerPhysicsController : MonoBehaviour, IPlayerController
         [Space]
         public ControllerGravitySettings gravitySettings;
     }
+
+    public class SpringLengthData
+    {
+        [Space]
+        public float relaxed;
+        public float stiff;
+
+        public SpringLengthData(float relaxed, float stiff)
+        {
+            this.relaxed = relaxed;
+            this.stiff = stiff;
+        }
+    }
+
     #endregion
 }
